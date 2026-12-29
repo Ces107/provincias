@@ -59,7 +59,7 @@ def scene():
         x,y=round(x),round(y); h,w=a.shape[:2]; x0,y0,x1,y1=max(0,x),max(0,y),min(W,x+w),min(H,y+h)
         if k>0 and x1>x0 and y1>y0: c=a[y0-y:y1-y,x0-x:x1-x]; m=k*c[...,3:4]/255; fr[y0:y1,x0:x1]=fr[y0:y1,x0:x1]*(1-m)+c[...,:3]*m
     Q=words(["¿Sabes dibujar","España sin mirar?"],100); R4=words(["Me he dejado fuera","4 provincias"],100); END=words(["¿Cuántas","te dejas tú?"],100); CR=words(["Mapa: IGN, CC BY 4.0"],25,b=0); g=words(["cesio.es/provincias"],88,fill=(255,229,0,255)); URL=np.zeros((g.shape[0]+44,g.shape[1]+64,4),np.float32); URL[...,:3]=INK; URL[...,3]=255; put(URL[...,:3],g,32,22)
-    LBL={k:words([NAME[k]],50,halo=8) for k in FOUR}; OFF={"15":(-14,-92),"17":(-20,-66),"03":(96,34),"04":(60,62)}
+    LBL={k:words([NAME[k]],50,halo=8) for k in FOUR}; OFF={"15":(-14,-92),"17":(-20,-66),"03":(128,30),"04":(60,62)}
     q=Image.open("src/hand.png").convert("RGBA"); a=np.asarray(q)[...,3]; y0=int(np.where(a.max(1)>200)[0][0]); x0=int(np.where(a[y0+12]>200)[0].mean()); big=Image.new("RGBA",(1200,1200)); big.paste(q,(600-x0,600-y0-6)); HAND=np.asarray(big.rotate(24,Image.BICUBIC,center=(600,600)).resize((960,960),Image.LANCZOS)).astype(np.float32)
     A,Z=(.84,-124.,440.),(.62,50.,735.)
     def cam(t): u=rp(t,T[4][0]-.35,T[4][0]+.65); return tuple(a*(1-u)+b*u for a,b in zip(A,Z))
@@ -91,7 +91,7 @@ def scene():
             m=rp(t,s-.12,s+.1)
             if m>0: p=C[k]*V[0]+V[1:]+np.array(OFF[k])*V[0]/A[0]; L=LBL[k]; put(fr,L,min(W-24-L.shape[1],max(24,p[0]-L.shape[1]/2)),p[1]-L.shape[0]/2,m)
         k2,k3=rp(t,four-.2,four+.15),rp(t,T[4][0]-.35,T[4][0]+.05)
-        for im,k in((Q,(1-rp(t,four-.45,four-.15))),(R4,k2*(1-rp(t,T[4][0]-.65,T[4][0]-.3))),(END,k3)): put(fr,im,(W-im.shape[1])/2,205,k)
+        for im,k in((Q,(1-rp(t,a-.3,a+.05))),(R4,k2*(1-rp(t,T[4][0]-.65,T[4][0]-.3))),(END,k3)): put(fr,im,(W-im.shape[1])/2,205,k)
         put(fr,URL,(W-URL.shape[1])/2,470,k3); put(fr,CR,W-CR.shape[1]-24,1500,rp(t,b,b+.3)); return np.clip(fr,0,255).astype(np.uint8)
     return frame,E,T,said,four
 if __name__=="__main__":
