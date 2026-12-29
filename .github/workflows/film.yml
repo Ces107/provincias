@@ -1,0 +1,25 @@
+name: film
+on: { push: { branches: [film] } }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: models, key: kokoro-1.0 }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q kokoro-onnx soundfile scipy pyloudnorm faster-whisper pillow opencv-python-headless numpy
+          mkdir -p models work; cd models
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f $f ] || curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+      - run: |
+          set -o pipefail; export MODELS=$PWD/models
+          (python film.py voice hear && python film.py still && python film.py film && ffmpeg -hide_banner -nostats -i provincias.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | tail -12) 2>&1 | tee log.txt
+      - if: always()
+        run: mkdir -p o && cp -r log.txt frames.jpg cover.jpg provincias.mp4 work/times.json o/ 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: film, path: o }

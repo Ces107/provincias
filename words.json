@@ -1,0 +1,31 @@
+{
+ "id": "provincias",
+ "what": "Vertical video of 15 to 20 s for the page cesio.es/provincias: a finger draws the outline of Spain badly on a blue sheet; the real map falls on top of the drawing; four provinces stay outside the line, turn pink and are named. The address at the end. The voice is calm.",
+ "beats": [
+  {
+   "picture": "a blue sheet; a fingertip starts to draw a black line",
+   "say": "¿Sabes dibujar España sin mirar un mapa?",
+   "screen": "¿Sabes dibujar España sin mirar?"
+  },
+  {
+   "picture": "the finger closes the outline, which is crooked, and adds three little rings: the Balearic Islands and the two provinces of the Canary Islands",
+   "say": "Yo creía que sí. Este es mi dibujo.",
+   "screen": ""
+  },
+  {
+   "picture": "the real map falls on the drawing; the provinces inside the line turn yellow",
+   "say": "Le pongo encima el mapa de verdad: me he dejado fuera cuatro provincias.",
+   "screen": "Me he dejado fuera 4 provincias"
+  },
+  {
+   "picture": "each of the four turns pink with its name",
+   "say": "A Coruña, Girona, Alicante y Almería.",
+   "screen": "A Coruña, Girona, Alicante, Almería"
+  },
+  {
+   "picture": "the page and the address, large",
+   "say": "Dibuja España tú, con el dedo, en esta web.",
+   "screen": "¿Cuántas te dejas tú? cesio.es/provincias"
+  }
+ ]
+}
