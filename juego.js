@@ -5,8 +5,8 @@
   const cv = $('mapa'), cx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
   const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]), many = (n, a, b) => n + ' ' + (n === 1 ? a : b);
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('provincias.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('provincias.' + k, JSON.stringify(v)); } catch (e) { /* private window */ } } };
-  const ours = new URLSearchParams(location.search).get('nosotros'); if (ours !== null) { store.set('nosotros', ours === '0' ? 0 : 1); }   // our own phones are not counted
-  function tell(ev) { if (location.hostname !== 'cesio.es' || store.get('nosotros', 0)) { return; } try { navigator.sendBeacon('https://gamekit-api.onrender.com/v1/city/web', new Blob([JSON.stringify({ ev, city: 'provincias', block: { dibuja: 0, provincias: 1, comunidades: 2, capitales: 3 }[mode] ?? 0 })], { type: 'text/plain' })); } catch (e) { /* not counted */ } }
+  const ours = new URLSearchParams(location.search).get('nosotros'); const mine = (v) => { try { if (v !== undefined) { localStorage.setItem('adivina:nosotros', JSON.stringify(v)); } return JSON.parse(localStorage.getItem('adivina:nosotros')); } catch (e) { return 0; } }; if (ours !== null) { mine(ours === '0' ? 0 : 1); }   // our own phones are not counted: the same mark as in Adivina los pueblos
+  function tell(ev) { if (location.hostname !== 'cesio.es' || mine()) { return; } try { navigator.sendBeacon('https://gamekit-api.onrender.com/v1/city/web', new Blob([JSON.stringify({ ev, city: 'provincias', block: { dibuja: 0, provincias: 1, comunidades: 2, capitales: 3 }[mode] ?? 0 })], { type: 'text/plain' })); } catch (e) { /* not counted */ } }
 
   // ---- the map, in km: x to the east, y to the south
   const open = (rows) => rows.map((r) => { const o = [[r[0] / KM, r[1] / KM]]; let x = r[0], y = r[1]; for (let i = 2; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; o.push([x / KM, y / KM]); } return o; });
@@ -160,17 +160,17 @@
   // ---- what is sent
   const link = () => 'https://cesio.es' + (mode === 'dibuja' ? HOME + '#d=' + pack(res) : location.pathname + (only && $('grupo') ? '#' + $('grupo').value : ''));
   const words2 = () => {
-    if (mode === 'dibuja') { const n = res.out.length; return (n ? `He dibujado España de memoria y me faltan ${many(n, 'provincia', 'provincias')}: ${names(res.out)}. ¿Cuántas te faltan a ti?` : 'He dibujado España de memoria y no me falta ninguna provincia. ¿Cuántas te faltan a ti?') + ' ' + link(); }
+    if (mode === 'dibuja') { const n = res.out.length; return (n ? `He dibujado España de memoria y me he dejado fuera ${many(n, 'provincia', 'provincias')}: ${names(res.out)}. ¿Y tú?` : 'He dibujado España de memoria y no me he dejado fuera ninguna provincia. ¿Y tú?') + ' ' + link(); }
     const n = bad.length, u = one[mode][1], where = only ? ` de ${$('grupo').selectedOptions[0].dataset.name}` : ''; return (n ? `He puesto en el mapa ${mode === 'comunidades' ? 'las comunidades autónomas' : 'las ' + ask.length + ' ' + u + where} y me ${n === 1 ? 'falta' : 'faltan'} ${n}: ${names(bad)}. ¿Y a ti?` : `He puesto en el mapa las ${ask.length} ${u}${where} sin ningún fallo. ¿Y tú?`) + ' ' + link();
   };
   function picture() {
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'), bad2 = mode === 'dibuja' ? res.out : bad, n = bad2.length, u = one[mode === 'dibuja' ? 'provincias' : mode]; g.fillStyle = SEA; g.fillRect(0, 0, 1080, 1350); g.fillStyle = INK; g.textBaseline = 'alphabetic';
-    const top = () => { const head = n ? `Me ${n === 1 ? 'falta' : 'faltan'} ${many(n, ...u)}` : `No me falta ninguna`; let z = 92; do { g.font = `800 ${z}px ${FACE}`; z -= 2; } while (g.measureText(head).width > 980); g.fillText(head, 50, 128);
+    const top = () => { let head = n ? `Me ${n === 1 ? 'falta' : 'faltan'} ${many(n, ...u)}` : `No me falta ninguna`; let z = 92; if (mode === 'dibuja' && n) { head = `Me he dejado fuera ${many(n, ...u)}`; } do { g.font = `800 ${z}px ${FACE}`; z -= 2; } while (g.measureText(head).width > 980); g.fillText(head, 50, 128);
     g.font = `500 38px ${FACE}`; g.fillText(mode === 'dibuja' ? 'He dibujado España de memoria.' : 'Mapa de España, ' + u[1] + '.', 52, 188); };
     const keep = [V, w, h, zoom, wide, box, canBox, only]; w = 1080; h = 1350; const m0 = mode; if (!only) { mode = 'dibuja'; } lay([224, 24, 200, 24]); mode = m0; zoom = 0; g.save(); g.translate(V.x, V.y); g.scale(V.s, V.s); land(g, V.s / 1.6, paint); frames(g, V.s / 2, paint); g.restore();
     if (mode === 'dibuja') { for (const p of [res.big, ...res.isles]) { const q = p.map((a) => [a[0] * V.s + V.x, a[1] * V.s + V.y]); line(g, q, true, 17, LAND); line(g, q, true, 9, INK); } } words(g, V, bad2, 30, [1080, 1350]);
     [V, w, h, zoom, wide, box, canBox, only] = keep; view(); top();
-    g.fillStyle = INK; g.font = `800 50px ${FACE}`; g.fillText('¿Cuántas te faltan a ti?', 52, 1238); g.font = `500 40px ${FACE}`; g.fillText('cesio.es/provincias', 52, 1296); g.font = `500 22px ${FACE}`; g.textAlign = 'right'; g.fillText('Límites: IGN, CC BY 4.0', 1036, 1296);
+    g.fillStyle = INK; g.font = `800 50px ${FACE}`; g.fillText(mode === 'dibuja' ? '¿Cuántas te dejas tú?' : '¿Cuántas te faltan a ti?', 52, 1238); g.font = `500 40px ${FACE}`; g.fillText('cesio.es/provincias', 52, 1296); g.font = `500 22px ${FACE}`; g.textAlign = 'right'; g.fillText('Límites: IGN, CC BY 4.0', 1036, 1296);
     return new Promise((ok) => c.toBlob(ok, 'image/png'));
   }
   async function send() {

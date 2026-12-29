@@ -50,7 +50,7 @@ thead th{border-top:0;font-size:16px;font-weight:500}
 .pages a{padding:9px 0}
 .foot{font-size:15px;margin-top:46px;border-top:1.5px solid var(--ink);padding-top:12px}
 .plain{padding-top:14px}.plain h1{font-weight:800;font-size:clamp(33px,8vw,58px);line-height:1;margin:12px 0 14px;text-wrap:balance;max-width:15em}
-.pan{overflow-x:auto;margin:0 -16px}.big{display:block;width:100%;min-width:880px;height:auto;background:var(--sea);margin:18px 0 6px}
+.pan{overflow-x:auto;margin:0 -16px}.big{display:block;width:100%;height:auto;background:var(--sea);margin:18px 0 6px}
 .cols{columns:3 270px;column-gap:28px;list-style:none;padding:0}.cols li{break-inside:avoid;padding:6px 0}
 @media(max-width:820px){.up,#pie{background:var(--sea)}.drawing .up,.drawing #pie{background:none}.up{padding-bottom:8px}#pie{padding-top:8px}}
 @media(max-width:560px){td,th{padding-right:10px;font-size:16px}.hide{display:none}}
@@ -58,3 +58,5 @@ thead th{border-top:0;font-size:16px;font-weight:500}
 @media(max-height:520px){#dice{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .pr path{fill:#fff;stroke:#111;stroke-width:1.1;stroke-linejoin:round}.pr a:hover path{fill:#ffe500}.nm{font:700 19px Letra,Arial,sans-serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.mini,.key,#ver{display:none}.nu{font:800 31px Letra,Arial,sans-serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
+@media(max-width:700px){.plain h1{margin:4px 0 8px;font-size:31px}.plain h1+p{font-size:16px;margin-bottom:8px}.mini{display:block;margin:0 -16px;width:calc(100% + 32px);background:var(--sea)}.mini .pr{fill:#fff;stroke:#111;stroke-width:2;stroke-linejoin:round}.key{display:block;columns:3;column-gap:8px;list-style:none;counter-reset:n;padding:0;margin:10px 0 0;font-size:14.5px;line-height:1.2}.key li{counter-increment:n;break-inside:avoid;padding:3.5px 0 3.5px 23px;position:relative}.key li::before{content:counter(n);position:absolute;left:0;font-weight:800}.key a{text-decoration:none}#ver{display:block;margin-top:12px;min-height:48px;padding:4px 15px;border:2px solid var(--ink);background:none;font-weight:700}#pan{display:none}.grande .mini,.grande .key{display:none}.grande #pan{display:block}.big{min-width:880px;margin-top:0}.grande #ver{margin:0 0 10px}}
